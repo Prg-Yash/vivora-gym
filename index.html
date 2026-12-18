@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VIVORA — Fitness & Coaching</title>
+    <meta name="theme-color" content="#080a0c" />
+    <meta
+      name="description"
+      content="Explore Vivora fitness programs, personal coaching, nutrition and VivoClub."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='white' d='M0 5h30l20 54L70 5h30L65 95H35z'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <header>
+      <a href="#top" class="brand">
+        <i class="v"></i>
+        VIVORA
+      </a>
+      <nav aria-label="Main">
+        <a href="#programs">Programs</a>
+        <a href="#coaching">Coaching</a>
+        <a href="#club">Club</a>
+        <a href="#about">About</a>
+      </nav>
+      <div class="actions">
+        <button class="pill" data-trial>Start free trial</button>
+        <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="drawer">•••</button>
+      </div>
+    </header>
+    <aside id="drawer" hidden>
+      <a href="#programs">Programs</a>
+      <a href="#about">About</a>
+      <a href="#coaching">Coaching</a>
+      <a href="#club">VivoClub</a>
+      <a href="#contact">Contact</a>
+      <button id="sound" aria-pressed="false">Turn sound on</button>
+      <button id="rotation" aria-pressed="true">Pause rotation</button>
+    </aside>
+    <div id="ruler" aria-hidden="true"><span>TOP</span></div>
+    <main id="stage">
+      <canvas id="grid" aria-hidden="true"></canvas>
+      <section id="hero" aria-label="Vivora">
+        <h1>VIVORA</h1>
+        <div id="model" aria-label="Rotating chrome dumbbell">
+          <img id="still" src="/media/dumbbell.webp" alt="Vivora chrome dumbbell" />
+        </div>
+        <div class="overlay">
+          <fieldset id="material">
+            <legend>Dumbbell Material</legend>
+            <label>
+              roughness
+              <input id="roughness" type="range" min="0" max="1" step=".01" value=".10" />
+              <output>0.10</output>
+            </label>
+            <label>
+              noiseScale
+              <input id="noiseScale" type="range" min="0" max="20" step=".1" value="9" />
+              <output>9.0</output>
+            </label>
+            <label>
+              color
+              <input id="color" type="color" value="#ffffff" />
+              <output>255, 255, 255</output>
+            </label>
+          </fieldset>
+          <div class="upcoming">
+            <h2>Upcoming</h2>
+            <button data-session="0">
+              <small>Mon 06:30</small>
+              HIIT Burn — 45 min · Studio A · 8 spots left
+            </button>
+            <button data-session="1">
+              <small>Wed 18:00</small>
+              Strength Lab: deadlift technique clinic with Coach Maya
+            </button>
+            <button data-session="4">
+              <small>Sat 07:00</small>
+              10K Run Club — riverside route, all paces welcome
+            </button>
+          </div>
+        </div>
+      </section>
+      <div class="train" aria-hidden="true">
+        <strong>TRAIN</strong>
+        <div class="strips"></div>
+      </div>
+      <section id="gallery" aria-label="Programs">
+        <div class="track"></div>
+        <div class="caption">
+          <div class="facts"></div>
+          <h2></h2>
+          <p></p>
+          <div class="tags"></div>
+        </div>
+        <button class="all">
+          All programs
+          <span>↗</span>
+        </button>
+      </section>
+      <aside id="workout" aria-label="Simulated live workout">
+        <div class="live">
+          <i></i>
+          Live workout
+          <span>▥▥▥</span>
+        </div>
+        <div class="heart">
+          <b>♥</b>
+          <strong id="bpm">158</strong>
+          bpm
+        </div>
+        <div class="zone">
+          <i></i>
+          <span>Z4 · Threshold</span>
+        </div>
+        <canvas id="wave" width="400" height="92"></canvas>
+        <div class="metrics">
+          <span>
+            Kcal
+            <b id="kcal">414</b>
+          </span>
+          <span>
+            Pace
+            <b>4:52</b>
+          </span>
+        </div>
+        <small>Keep the intensity to earn it</small>
+      </aside>
+      <section id="paper" aria-label="About Vivora">
+        <div class="crosses"></div>
+        <div class="manifesto">
+          <h2>
+            Built for every body
+            <br />
+            that wants to move
+          </h2>
+          <p>
+            Training, nutrition and recovery
+            <br />
+            in one place — made to keep you going.
+          </p>
+        </div>
+        <div class="vision">
+          <h2>Move</h2>
+          <small>// 02 — what we believe</small>
+          <p>
+            Progress you can feel,
+            <br />
+            data you can trust.
+          </p>
+          <h3>
+            <span>Train smarter</span>
+            <span>Live stronger</span>
+          </h3>
+        </div>
+        <canvas id="heat" width="460" height="300"></canvas>
+        <canvas id="wire" aria-hidden="true"></canvas>
+        <div class="coaching-title" aria-hidden="true">COACHING</div>
+      </section>
+      <section id="coaches" aria-label="Coaching">
+        <div class="plane ceiling"></div>
+        <div class="plane floor"></div>
+        <div class="services"></div>
+      </section>
+      <section id="members" aria-label="VivoClub">
+        <div class="club-bg"></div>
+        <div class="frame">
+          <i>+</i>
+          <i>+</i>
+          <i>+</i>
+          <i>+</i>
+        </div>
+        <div class="club-copy">
+          <div>
+            <h2>VivoClub</h2>
+            <button data-trial aria-label="Get a club trial">↗</button>
+          </div>
+          <p>
+            vivoclub is the members club — premium gyms, studio classes, recovery suites and a community
+            that shows up for each other. Book classes, join challenges and climb the leaderboard,
+            <br />
+            all from the same app that tracks every rep.
+          </p>
+        </div>
+        <p class="hours">
+          Open 5am–midnight. Strength floor, spin &amp; HIIT studios, sauna and cold plunge. First week
+          free.
+        </p>
+      </section>
+      <footer>
+        <div class="guides"></div>
+        <div class="end-title">VIVORA</div>
+        <a class="v" href="#top" aria-label="Return to top"></a>
+        <div class="links">
+          <div>
+            <a href="#top">Top</a>
+            <a href="#programs">Programs</a>
+            <a href="#coaching">Coaching</a>
+          </div>
+          <div>
+            <a href="#about">About</a>
+            <a href="#club">VivoClub</a>
+            <button data-info="Contact">Contact</button>
+          </div>
+          <div>
+            <span>Follow ↗</span>
+            <button data-info="Instagram">Instagram</button>
+            <button data-info="TikTok">TikTok</button>
+            <button data-info="Strava">Strava</button>
+            <button data-info="YouTube">YouTube</button>
+          </div>
+        </div>
+        <div class="credits">
+          <div>
+            <button data-trial>Free trial ⊕</button>
+            <button data-info="Become a coach">Become a coach ⊕</button>
+          </div>
+          <div>
+            <button data-info="Privacy Policy">Privacy Policy</button>
+            <button data-info="License">License</button>
+          </div>
+          <p>©2026 VIVORA Fitness, Inc.</p>
+        </div>
+      </footer>
+    </main>
+    <div id="intro" aria-hidden="true">
+      <div class="guides"></div>
+      <i class="v"></i>
+    </div>
+    <div id="audio-prompt">
+      <small>● sound</small>
+      <span>This site includes sound. Would you like to turn it on?</span>
+      <button class="pill" id="enable">Turn sound on</button>
+      <button id="skip">Continue without sound</button>
+    </div>
+    <dialog id="panel">
+      <button class="close" aria-label="Close">×</button>
+      <div id="content"></div>
+    </dialog>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
